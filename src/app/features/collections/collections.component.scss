@@ -1,0 +1,25 @@
+.collections-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.header-text h1 {
+  margin: 0 0 6px;
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.header-text p {
+  margin: 0;
+  color: rgba(0,0,0,0.6);
+}
+
+@media (max-width: 640px) {
+  .collections-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

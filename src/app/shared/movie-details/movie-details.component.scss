@@ -1,0 +1,272 @@
+:host {
+	display: block;
+}
+
+.movie-details {
+	padding: 0 16px 16px;
+	background: #fff;
+	color: rgba(0, 0, 0, 0.87);
+	max-height: min(80vh, 720px);
+	overflow: auto;
+	box-sizing: border-box;
+}
+
+.dialog-header {
+	position: sticky;
+	top: 0;
+	background: #fff;
+	z-index: 2;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px;
+  padding: 20px 0;
+	margin-bottom: 16px;
+	border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.title {
+	margin: 0;
+	font-size: 20px;
+	font-weight: 600;
+}
+
+.subtitle {
+	margin: 4px 0 0;
+	color: rgba(0, 0, 0, 0.6);
+	font-size: 13px;
+}
+
+.close-button {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	border: none;
+	background: transparent;
+	color: rgba(0, 0, 0, 0.6);
+	width: 32px;
+	height: 32px;
+	border-radius: 50%;
+	line-height: 1;
+	cursor: pointer;
+}
+
+.close-button mat-icon {
+	font-size: 20px;
+	width: 20px;
+	height: 20px;
+}
+
+.close-button:hover {
+	background: rgba(0, 0, 0, 0.06);
+}
+
+.loading,
+.empty-state {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 12px;
+	min-height: 260px;
+	text-align: center;
+	color: rgba(0, 0, 0, 0.6);
+}
+
+.content {
+	display: grid;
+	grid-template-columns: 200px 1fr;
+	gap: 20px;
+	align-items: start;
+}
+
+.poster {
+	width: 100%;
+	align-self: start;
+	justify-self: start;
+	display: inline-block;
+	height: fit-content;
+	border-radius: 8px;
+	overflow: hidden;
+	background: #f5f5f5;
+}
+
+.poster img {
+	width: 100%;
+	display: block;
+}
+
+.poster-fallback {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 280px;
+	color: rgba(0, 0, 0, 0.54);
+	font-size: 12px;
+}
+
+.details {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+}
+
+.tagline {
+	margin: 0;
+	font-style: italic;
+	color: rgba(0, 0, 0, 0.6);
+}
+
+.overview {
+	margin: 0;
+	line-height: 1.6;
+	color: rgba(0, 0, 0, 0.8);
+}
+
+.chips {
+	display: block;
+}
+
+.meta {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+	gap: 12px 16px;
+	margin: 0;
+}
+
+.meta div {
+	display: grid;
+	gap: 4px;
+}
+
+.meta dt {
+	font-size: 11px;
+	letter-spacing: 0.4px;
+	text-transform: uppercase;
+	color: rgba(0, 0, 0, 0.6);
+}
+
+.meta dd {
+	margin: 0;
+	font-size: 14px;
+}
+
+.rating-section {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	padding: 16px;
+	background: #fafafa;
+	border: 1px solid #e0e0e0;
+	border-radius: 4px;
+	margin-top: 16px;
+}
+
+.rating-title {
+	margin: 0;
+	font-size: 13px;
+	font-weight: 500;
+	letter-spacing: 0.4px;
+	text-transform: uppercase;
+	color: rgba(0, 0, 0, 0.54);
+}
+
+.star-rating-container {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	min-width: 0;
+	flex-wrap: wrap;
+}
+
+.star-rating {
+	display: flex;
+	gap: 2px;
+	flex-shrink: 0;
+}
+
+.star-rating button {
+	width: 32px;
+	height: 32px;
+	padding: 0;
+	border: none;
+	background: transparent;
+	color: rgba(0, 0, 0, 0.38);
+	cursor: pointer;
+	border-radius: 4px;
+	transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	outline: none;
+}
+
+.star-rating button mat-icon {
+	font-size: 24px;
+	width: 24px;
+	height: 24px;
+}
+
+.star-rating button.filled {
+	color: #3f51b5;
+}
+
+.rating-display {
+	font-size: 14px;
+	font-weight: 500;
+	color: rgba(0, 0, 0, 0.87);
+	white-space: nowrap;
+	min-width: 45px;
+}
+
+.submit-btn {
+	align-self: flex-start;
+	margin-top: 4px;
+}
+
+@media (max-width: 760px) {
+	.movie-details {
+		padding: 0 12px 12px;
+	}
+
+	.content {
+		grid-template-columns: 1fr;
+	}
+
+	.poster {
+		max-width: 200px;
+		margin: 0 auto;
+	}
+
+	.rating-section {
+		padding: 12px;
+		overflow: visible;
+	}
+
+	.star-rating-container {
+		gap: 4px;
+		flex-wrap: wrap;
+	}
+
+	.star-rating {
+		gap: 0;
+		flex-wrap: wrap;
+	}
+
+	.star-rating button {
+		width: 24px;
+		height: 24px;
+		flex-shrink: 1;
+	}
+
+	.star-rating button mat-icon {
+		font-size: 18px;
+		width: 18px;
+		height: 18px;
+	}
+
+	.rating-display {
+		min-width: 40px;
+		font-size: 13px;
+	}
+}

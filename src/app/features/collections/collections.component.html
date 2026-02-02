@@ -1,0 +1,19 @@
+<section class="collections-header">
+  <div class="header-text">
+    <h1>Collections</h1>
+    <p>Browse and manage your movie collections.</p>
+  </div>
+
+  <button
+    mat-flat-button
+    color="primary"
+    (click)="onCreateCollection()"
+  >
+    Create collection
+  </button>
+</section>
+
+<app-collections-list
+  [collections]="collections"
+  [totalResults]="collections.length"
+></app-collections-list>

@@ -1,0 +1,117 @@
+<div class="dialog-shell">
+  <header class="dialog-header">
+    <div>
+      <h2>Add to collection</h2>
+      <p class="dialog-subtitle">
+        Add the selected movies to a collection you’ve created.
+      </p>
+    </div>
+    <button
+      cdkFocusInitial
+      mat-dialog-close
+      mat-icon-button
+      aria-label="Close dialog"
+      class="close-button"
+      type="button"
+    >
+      <mat-icon>close</mat-icon>
+    </button>
+  </header>
+
+  @if (movies.length) {
+    <section class="movie-preview movies-preview">
+      <div class="movies-header">
+        <div>
+          <h3>{{ movies.length === 1 ? 'Movie to add' : 'Movies to add' }}</h3>
+          <p class="movie-date">Select the collection that should receive them.</p>
+        </div>
+        <span class="movie-count">{{ movies.length }} selected</span>
+      </div>
+
+      <mat-chip-set
+        aria-label="Movies to add"
+        class="movies-chip-set"
+      >
+        @for (movie of movies; track movie.id) {
+          <mat-chip>{{ movie.title }}</mat-chip>
+        }
+      </mat-chip-set>
+    </section>
+  }
+  @else {
+    <p class="error-message">
+      Movie details are unavailable.
+    </p>
+  }
+
+  <section class="collections-section">
+    @if (collections.length) {
+      <div class="section-heading">
+        <h4>Select one or more collections</h4>
+        <span class="collection-count">{{ collections.length }} total</span>
+      </div>
+
+      <mat-selection-list
+        class="collection-list"
+        [multiple]="true"
+        (selectionChange)="onSelectionChange($event)"
+      >
+        @for (collection of collections; track $index) {
+          <mat-list-option
+            [value]="collection.id"
+            [selected]="collection.id ? selectedCollectionIds.includes(collection.id) : false"
+          >
+            <div class="collection-item">
+              <p class="collection-title">{{ collection.title }}</p>
+              <div class="collection-meta">
+                <span>{{ collection.movies?.length || 0 }} movie(s)</span>
+                @if (movies.length) {
+                  <span class="already-added">
+                    Contains {{ getCollectionMatchCount(collection) }} of {{ movies.length }}
+                  </span>
+                }
+              </div>
+            </div>
+          </mat-list-option>
+        }
+      </mat-selection-list>
+    } @else {
+      <p class="empty-hint">
+        You don't have a collection yet.
+      </p>
+      <button
+        mat-flat-button
+        color="primary"
+        (click)="createCollection()"
+      >
+        Create Collection
+      </button>
+    }
+
+    @if (hasSelectedCollection) {
+      <p class="selection-count">
+        {{ selectedCollectionIds.length }} collection{{ selectedCollectionIds.length === 1 ? '' : 's' }} selected
+      </p>
+    }
+  </section>
+
+  <section class="dialog-actions">
+    <button
+      mat-button
+      mat-dialog-close
+      type="button"
+    >
+      Cancel
+    </button>
+
+    <button
+      mat-flat-button
+      color="primary"
+      type="button"
+      (click)="addMoviesToSelected()"
+      [disabled]="!hasSelectedCollection"
+    >
+      {{ hasSelectedCollection ? 'Add to collection' : 'Select a collection first' }}
+    </button>
+  </section>
+</div>

@@ -1,0 +1,27 @@
+<form
+  class="form-container"
+  [formGroup]="form"
+  (ngSubmit)="onSearchClick()"
+>
+  <mat-form-field class="form-field">
+    <mat-label>Search</mat-label>
+    <input matInput searchQueryValidator
+      autocomplete="off"
+      placeholder="Ex. Oppenheimer"
+      [formControl]="searchControl"
+    >
+    <button matSuffix mat-icon-button
+      aria-label="Search"
+      type="submit"
+      [disabled]="searchControl.invalid"
+    >
+      <mat-icon>search</mat-icon>
+    </button>
+    @if (searchControl.hasError('minLength')) {
+      <mat-error>Movie keyword should be at least 3 characters long.</mat-error>
+    }
+    @if (searchControl.hasError('invalidCharacters')) {
+      <mat-error>Only <strong>alphanumeric</strong> characters are allowed.</mat-error>
+    }
+  </mat-form-field>
+</form>

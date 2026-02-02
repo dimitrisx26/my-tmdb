@@ -1,0 +1,20 @@
+<header class="search-header">
+  <div class="header-text">
+    <h1>Search</h1>
+    <p>Find movies and explore their details.</p>
+  </div>
+  <div class="search-field">
+    <app-search-input
+      (onSearch)="search($event)"
+    ></app-search-input>
+  </div>
+</header>
+
+<app-search-movies-list
+  [loading]="loading"
+  [pageResults]="pageResults"
+  [pageIndex]="currentPage - 1"
+  [totalResults]="totalResults"
+  (onAddToCollection)="onAddToCollection($event)"
+  (pageChange)="onPageChange($event)"
+></app-search-movies-list>

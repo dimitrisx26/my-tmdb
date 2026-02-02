@@ -1,0 +1,174 @@
+.table-wrapper {
+  position: relative;
+  max-height: 70vh;
+  overflow: auto;
+  border-radius: 8px;
+  box-shadow: 0 6px 18px rgba(16,24,40,0.06);
+  border: 1px solid rgba(0,0,0,0.04);
+}
+
+.table-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 12px;
+}
+
+.selection-count {
+  font-size: 13px;
+  color: rgba(0, 0, 0, 0.6);
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background: rgba(255,255,255,0.65);
+  z-index: 10;
+}
+
+table {
+  width: 100%;
+  font-size: 16px;
+}
+
+th, td {
+  text-align: left;
+  vertical-align: middle;
+  padding: 10px 14px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+th:first-child,
+td:first-child {
+  width: 40px;
+  padding: 10px 8px;
+}
+
+th {
+  font-size: 18px;
+  font-weight: 700;
+  color: rgba(0,0,0,0.85);
+}
+
+.movie-row {
+  cursor: pointer;
+  transition: background 0.16s ease-in-out, transform 0.08s ease;
+}
+
+.movie-row:hover {
+  background: rgba(0, 0, 0, 0.01);
+  transform: translateY(-1px);
+}
+
+.poster-cell {
+  padding: 6px 8px;
+  width: 140px;
+  min-width: 100px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.poster-wrap {
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  overflow: hidden;
+  border-radius: 6px;
+  box-shadow: 0 2px 8px rgba(16,24,40,0.06);
+  background: linear-gradient(180deg, #f8fafc, #f3f4f6);
+}
+
+.poster-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.poster-wrap.no-image {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(0,0,0,0.6);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  border: 1px dashed rgba(0,0,0,0.06);
+}
+
+.poster-wrap.no-image .no-image-label {
+  padding: 6px 8px;
+}
+
+.movie-title {
+  font-weight: 700;
+  margin-bottom: 6px;
+  font-size: 16px;
+}
+
+.movie-meta {
+  font-size: 13px;
+  color: rgba(0,0,0,0.6);
+}
+
+.mat-row .empty-state {
+  text-align: center;
+  padding: 68px 0;
+  font-style: italic;
+  color: rgba(0, 0, 0, 0.6);
+}
+
+mat-paginator {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 8px;
+  background: transparent;
+}
+
+@media (max-width: 640px) {
+  th {
+    font-size: 16px;
+  }
+
+  .poster-cell {
+    width: 68px;
+    min-width: 56px;
+    padding: 4px 6px;
+  }
+
+  .movie-title {
+    font-size: 15px;
+  }
+
+  .movie-meta {
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 520px) {
+  mat-paginator {
+    padding: 8px 6px;
+  }
+}
+
+@media (max-width: 420px) {
+  table {
+    font-size: 14px;
+  }
+
+  th {
+    font-size: 15px;
+  }
+
+  .movie-title {
+    font-size: 14px;
+  }
+
+  .movie-meta {
+    font-size: 12px;
+  }
+}

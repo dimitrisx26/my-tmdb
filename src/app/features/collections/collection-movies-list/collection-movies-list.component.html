@@ -1,0 +1,100 @@
+<section class="collection-movies">
+	@if (collection) {
+		<header class="collection-header">
+			<div class="collection-title">{{ collection.title }}</div>
+			@if (collection.description) {
+				<p class="collection-description">{{ collection.description }}</p>
+			}
+		</header>
+
+		<div class="table-wrapper">
+			<table mat-table [dataSource]="dataSource">
+				<!-- Poster Column -->
+				<ng-container matColumnDef="poster_path">
+					<th mat-header-cell *matHeaderCellDef></th>
+					<td mat-cell *matCellDef="let element" class="poster-cell">
+						@if (element.poster_path) {
+							<div class="poster-wrap">
+								<img
+									alt="{{ element.title }} poster"
+									[src]="'https://image.tmdb.org/t/p/w200' + element.poster_path"
+								/>
+							</div>
+						}
+						@else {
+							<div class="poster-wrap no-image">
+								<div class="no-image-label">No Image</div>
+							</div>
+						}
+					</td>
+				</ng-container>
+
+				<!-- Title Column -->
+				<ng-container matColumnDef="title">
+					<th mat-header-cell *matHeaderCellDef>Title</th>
+					<td mat-cell *matCellDef="let element">
+						<div class="movie-title">{{ element.title }}</div>
+						<div class="movie-meta">{{ element.release_date | date: 'longDate' }}</div>
+					</td>
+				</ng-container>
+
+				<!-- Vote Column -->
+				<ng-container matColumnDef="vote_average">
+					<th mat-header-cell *matHeaderCellDef>Rating</th>
+					<td mat-cell *matCellDef="let element">
+						<mat-chip-set aria-label="Vote info">
+							<mat-chip color="primary" selected>{{ element.vote_average | number: '1.1-1' }}</mat-chip>
+						</mat-chip-set>
+					</td>
+				</ng-container>
+
+        <!-- Actions Column -->
+        <ng-container matColumnDef="actions">
+          <th mat-header-cell *matHeaderCellDef></th>
+          <td mat-cell *matCellDef="let element">
+            <button
+              mat-mini-fab
+              aria-label="Delete Movie from Collection"
+              color="warn"
+              (click)="deleteMovie(element.id); $event.stopPropagation()"
+            >
+              <mat-icon>delete</mat-icon>
+            </button>
+          </td>
+        </ng-container>
+        
+        <!-- Header row -->
+				<tr mat-header-row *matHeaderRowDef="displayedColumns; sticky: true"></tr>
+
+        <!-- Row data -->
+				<tr
+					mat-row
+					*matRowDef="let row; columns: displayedColumns"
+					class="movie-row"
+					[routerLink]="[]"
+					[queryParams]="{ movie: row.id }"
+					queryParamsHandling="merge"
+				></tr>
+
+				<tr class="mat-row" *matNoDataRow>
+					<td class="mat-cell empty-state" [attr.colspan]="displayedColumns.length">
+						No movies have been added to this collection yet.
+					</td>
+				</tr>
+			</table>
+		</div>
+	}
+  @else {
+		<div class="empty-collection">
+			<p>We could not find that collection.</p>
+			<p>Return to the collections list and try another one.</p>
+      <button
+        mat-raised-button
+        color="primary"
+        routerLink="/collections"
+      >
+        Back to Collections
+      </button>
+		</div>
+	}
+</section>

@@ -1,0 +1,144 @@
+<div class="movie-details">
+  <header class="dialog-header">
+    <div>
+      <h2 class="title">{{ movie?.title || 'Movie details' }}</h2>
+      <p class="subtitle">
+        @if (movie?.release_date) {
+          {{ movie?.release_date | date: "y" }} |
+          {{ formatRuntime(movie?.runtime) }}
+        }
+        @else {
+          Release date TBD
+        }
+      </p>
+    </div>
+    <button
+      cdkFocusInitial
+      mat-dialog-close
+      aria-label="Close"
+      class="close-button"
+      type="button"
+    >
+      <mat-icon>close</mat-icon>
+    </button>
+  </header>
+
+  @if (loading()) {
+    <div class="loading">
+      <mat-spinner diameter="48"></mat-spinner>
+      <p>Loading details…</p>
+    </div>
+  }
+  @else {
+    @if (!movie) {
+      <div class="empty-state">
+        <h3>Movie details unavailable</h3>
+        <p>Please try again later.</p>
+      </div>
+    }
+    @else {
+      <section class="content">
+        <div class="poster">
+          @if (movie.poster_path) {
+            <img
+              [alt]="movie.title + ' poster'"
+              [src]="'https://image.tmdb.org/t/p/w500' + movie.poster_path"
+            />
+          }
+          @else {
+            <div class="poster-fallback">No poster</div>
+          }
+        </div>
+
+        <div class="details">
+          @if (movie.tagline) {
+            <p class="tagline">{{ movie.tagline }}</p>
+          }
+
+          <p class="overview">
+            {{ movie.overview || 'No overview available.' }}
+          </p>
+
+          <mat-chip-set
+            aria-label="Genres"
+            class="chips"
+          >
+            @for (genre of movie.genres; track $index) {
+              <mat-chip>{{ genre.name }}</mat-chip>
+            }
+          </mat-chip-set>
+
+          <dl class="meta">
+            <div>
+              <dt>Status</dt>
+              <dd>{{ movie.status || 'N/A' }}</dd>
+            </div>
+            <div>
+              <dt>Release</dt>
+              <dd>{{ movie.release_date | date: 'longDate' }}</dd>
+            </div>
+            <div>
+              <dt>Rating</dt>
+              <dd>
+                {{ movie.vote_average | number: '1.1-1' }} ({{
+                  movie.vote_count | number
+                }})
+              </dd>
+            </div>
+            <div>
+              <dt>Budget</dt>
+              <dd>{{ movie.budget | currency: 'USD' : 'symbol' : '1.0-0' }}</dd>
+            </div>
+            <div>
+              <dt>Revenue</dt>
+              <dd>
+                {{ movie.revenue | currency: 'USD' : 'symbol' : '1.0-0' }}
+              </dd>
+            </div>
+            <div>
+              <dt>Languages</dt>
+              <dd>
+                <mat-chip-set
+                  aria-label="Spoken Languages"
+                  class="chips chips-muted"
+                >
+                  @for (language of movie.spoken_languages; track $index) {
+                    <mat-chip>{{ language.english_name }}</mat-chip>
+                  }
+                </mat-chip-set>
+              </dd>
+            </div>
+          </dl>
+
+          <div class="rating-section">
+            <h3 class="rating-title">Rate This Movie</h3>
+            <div class="star-rating-container">
+              <div class="star-rating">
+                @for (i of [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]; track i) {
+                  <button mat-icon-button
+                    type="button"
+                    [attr.aria-label]="'Rate ' + i + ' out of 10'"
+                    [class.filled]="i <= ratingValue"
+                    (click)="ratingValue = i"
+                  >
+                    <mat-icon>{{ i <= ratingValue ? 'star' : 'star_outline' }}</mat-icon>
+                  </button>
+                }
+              </div>
+              <span class="rating-display">{{ ratingValue }}/10</span>
+            </div>
+
+            <button mat-raised-button
+              color="primary"
+              class="submit-btn"
+              [disabled]="loading()"
+              (click)="rate()"
+            >
+              {{ loading() ? 'Submitting...' : 'Submit Rating' }}
+            </button>
+          </div>
+        </div>
+      </section>
+    }
+  }
+</div>
